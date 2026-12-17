@@ -8,6 +8,7 @@ A fish and seafood catalogue built for a MERN stack technical assessment. The cu
 - MongoDB product management with create, read, update and delete actions
 - Required-field and value validation in the form and API
 - Loading, empty, success and error states, image fallback and delete confirmation
+- A simple in-memory cart with an add confirmation and item count. It resets when the page reloads and does not place orders or process payments.
 
 ## Technology
 
@@ -89,6 +90,7 @@ The required fields are `name`, `description`, `category`, `price`, `imageUrl` a
 4. Select Edit, change the price or stock, and save. Confirm both sections update.
 5. Select Delete, confirm in the dialog, and confirm the product disappears from both sections.
 6. Try a missing field, zero price and negative stock to see validation feedback.
+7. On the storefront, add an in-stock product to the cart and check the success message and cart count. Open Cart to review or remove it.
 
 ## Troubleshooting
 
