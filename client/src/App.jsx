@@ -31,6 +31,21 @@ export default function App() {
     finally { setLoading(false); }
   }, []);
   useEffect(() => { loadProducts(); }, [loadProducts]);
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const sections = document.querySelectorAll('.reveal-on-scroll');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.08 });
+    sections.forEach(section => observer.observe(section));
+    document.documentElement.classList.add('reveal-ready');
+    return () => { observer.disconnect(); document.documentElement.classList.remove('reveal-ready'); };
+  }, []);
 
   async function saveProduct(product) {
     try {
@@ -69,7 +84,7 @@ export default function App() {
   }
 
   return <><Navbar managementPage={managementPage} cartCount={cart.reduce((sum, item) => sum + item.quantity, 0)} onCartClick={() => setCartOpen(true)} /><main id="top">{managementPage ?
-    <section id="manage" className="section management"><div className="section-heading"><p className="eyebrow">PRODUCT MANAGEMENT</p><h2>Manage the catalogue</h2><p>Add, update or remove products shown on the storefront.</p></div>
+    <section id="manage" className="section management reveal-on-scroll"><div className="section-heading"><p className="eyebrow">PRODUCT MANAGEMENT</p><h2>Manage the catalogue</h2><p>Add, update or remove products shown on the storefront.</p></div>
       {message && <p className="notice success" role="status" aria-live="polite">{message}</p>}
       {error && <p className="notice error" role="alert">{error}</p>}
       {loadError && <p className="notice error" role="alert">{loadError} <button type="button" onClick={loadProducts}>Retry</button></p>}
