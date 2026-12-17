@@ -1,1 +1,1 @@
-{"name":"fish-server","private":true,"type":"module","scripts":{"dev":"node --watch index.js","start":"node index.js"},"dependencies":{"cors":"^2.8.5","dotenv":"^16.4.5","express":"^4.21.2","mongoose":"^9.13.6"}}
+{"name":"fish-server","private":true,"type":"module","scripts":{"dev":"node --watch index.js","start":"node index.js","seed":"node seed.js"},"dependencies":{"cors":"^2.8.5","dotenv":"^16.4.5","express":"^4.21.2","mongoose":"^9.13.6"}}

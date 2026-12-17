@@ -1,0 +1,66 @@
+import { useCallback, useEffect, useState } from 'react';
+import Navbar from './components/Navbar.jsx';
+import Hero from './components/Hero.jsx';
+import CategoryGrid from './components/CategoryGrid.jsx';
+import ProductGrid from './components/ProductGrid.jsx';
+import ProductForm, { emptyProduct } from './components/ProductForm.jsx';
+import ProductList from './components/ProductList.jsx';
+import DeleteConfirmModal from './components/DeleteConfirmModal.jsx';
+import Footer from './components/Footer.jsx';
+import { productApi } from './services/productApi.js';
+
+export default function App() {
+  const managementPage = window.location.pathname.replace(/\/$/, '') === '/manage';
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [editing, setEditing] = useState(null);
+  const [deleting, setDeleting] = useState(null);
+  const [busyDeleting, setBusyDeleting] = useState(false);
+
+  const loadProducts = useCallback(async () => {
+    setLoading(true);
+    try { setProducts(await productApi.list()); setLoadError(''); }
+    catch { setLoadError('Could not load products. Check the server and try again.'); }
+    finally { setLoading(false); }
+  }, []);
+  useEffect(() => { loadProducts(); }, [loadProducts]);
+
+  async function saveProduct(product) {
+    try {
+      if (editing) await productApi.update(editing._id, product);
+      else await productApi.create(product);
+      setMessage(editing ? 'Product updated.' : 'Product added.');
+      setError('');
+      setEditing(null);
+      await loadProducts();
+      return true;
+    } catch (failure) { setError(failure.message); return false; }
+  }
+  async function deleteProduct() {
+    if (busyDeleting) return;
+    setBusyDeleting(true);
+    try {
+      await productApi.remove(deleting._id);
+      setDeleting(null);
+      setMessage('Product deleted.');
+      setError('');
+      await loadProducts();
+    } catch (failure) { setError(failure.message); setDeleting(null); }
+    finally { setBusyDeleting(false); }
+  }
+  function beginEdit(product) { setEditing(product); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+  return <><Navbar managementPage={managementPage} /><main id="top">{managementPage ?
+    <section id="manage" className="section management"><div className="section-heading"><p className="eyebrow">PRODUCT MANAGEMENT</p><h2>Manage the catalogue</h2><p>Add, update or remove products shown on the storefront.</p></div>
+      {message && <p className="notice success" role="status" aria-live="polite">{message}</p>}
+      {error && <p className="notice error" role="alert">{error}</p>}
+      {loadError && <p className="notice error" role="alert">{loadError} <button type="button" onClick={loadProducts}>Retry</button></p>}
+      <div className="management-layout"><ProductForm key={editing?._id || 'new'} initialProduct={editing || emptyProduct} onSave={saveProduct} onCancel={() => setEditing(null)} />
+        <ProductList products={products} loading={loading} onEdit={beginEdit} onDelete={setDeleting} /></div>
+    </section> : <><Hero /><CategoryGrid /><ProductGrid products={products} loading={loading} error={loadError} retry={loadProducts} /></>}</main><Footer />
+    {deleting && <DeleteConfirmModal product={deleting} deleting={busyDeleting} onCancel={() => setDeleting(null)} onConfirm={deleteProduct} />}
+  </>;
+}
