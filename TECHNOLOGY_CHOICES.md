@@ -29,7 +29,8 @@ The sample seafood images are stored in `client/public/images`. The optional see
 | MongoDB Atlas | A local MongoDB server was available for the one-day demo. Atlas can be configured later through `MONGODB_URI`. |
 | Tailwind or a component library | Plain CSS covers the requested design without another dependency. |
 | React Router | Two simple paths, `/` and `/manage`, are handled by the existing app without another package. |
-| Authentication and admin login | The assessment does not require them. `/manage` is therefore a demo page, not a protected admin area. |
+| Sign-in, sign-up and admin login | The assessment evaluates the homepage, product CRUD and MERN integration within one working day. User accounts would add a separate data model, password handling and access control without helping demonstrate those required tasks. `/manage` is a demo page, not a protected admin area. |
+| Report generation | The assessment asks to manage and display products, with no report format or reporting data specified. A report would add work outside the five required product endpoints, so the available time went to validating and demonstrating CRUD. |
 | Checkout, payments and orders | The assessment asks for browsing and product CRUD. The requested cart is an in-memory interaction and does not place an order. |
 | Public hosting | The assessment asks for source code and a working demonstration. The GitHub repository contains code and setup instructions, while the running demo uses local URLs. |
 
