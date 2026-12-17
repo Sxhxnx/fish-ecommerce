@@ -32,7 +32,7 @@ The one-working-day brief evaluates a responsive homepage, product CRUD and MERN
 | Tailwind or a component library | Plain CSS covers the requested design without another dependency. |
 | React Router | Two simple paths, `/` and `/manage`, are handled by the existing app without another package. |
 
-## Ideas for later development
+## My Idea For Later Implementations
 
 | Idea | Why it is planned for later |
 | --- | --- |
@@ -41,4 +41,3 @@ The one-working-day brief evaluates a responsive homepage, product CRUD and MERN
 | Checkout, payments and orders | These would follow a persistent cart and order workflow. The assessment asks for browsing and product CRUD. The current cart is an in-memory interaction and does not place an order. |
 | Public hosting | A hosted demo would need a hosted database and deployment configuration. The current submission provides source code, setup instructions and a working local demo. |
 
-The [README](README.md) contains the exact setup and demonstration commands.
