@@ -21,17 +21,24 @@ Tide & Table is a MERN internship assessment. The required work is a responsive 
 
 The sample seafood images are stored in `client/public/images`. The optional seed script adds sample products only when the database is empty.
 
-## Options left out
+## Choices for this assessment
 
-| Option | Reason |
+The one-working-day brief evaluates a responsive homepage, product CRUD and MERN integration. I focused the submission on those requirements. The items below are approaches I considered or ideas for later development.
+
+| Alternative approach | Reason for the current choice |
 | --- | --- |
 | Next.js, PostgreSQL or another framework/database | The assessment specifies React, Express, Node.js and MongoDB. |
 | MongoDB Atlas | A local MongoDB server was available for the one-day demo. Atlas can be configured later through `MONGODB_URI`. |
 | Tailwind or a component library | Plain CSS covers the requested design without another dependency. |
 | React Router | Two simple paths, `/` and `/manage`, are handled by the existing app without another package. |
-| Sign-in, sign-up and admin login | The assessment evaluates the homepage, product CRUD and MERN integration within one working day. User accounts would add a separate data model, password handling and access control without helping demonstrate those required tasks. `/manage` is a demo page, not a protected admin area. |
-| Report generation | The assessment asks to manage and display products, with no report format or reporting data specified. A report would add work outside the five required product endpoints, so the available time went to validating and demonstrating CRUD. |
-| Checkout, payments and orders | The assessment asks for browsing and product CRUD. The requested cart is an in-memory interaction and does not place an order. |
-| Public hosting | The assessment asks for source code and a working demonstration. The GitHub repository contains code and setup instructions, while the running demo uses local URLs. |
+
+## Ideas for later development
+
+| Idea | Why it is planned for later |
+| --- | --- |
+| Sign-in, sign-up and admin login | I would add these for a real store with staff access. They require a user model, secure password handling and protected API routes. The assessment asks for a product management demo within one working day, so I completed and tested that flow first. `/manage` is currently a demo page, not a protected admin area. |
+| Report generation | I could add stock or sales reports when reporting requirements are defined. This assessment provides product data but no orders, sales data or report format, so a useful report was outside its requested scope. |
+| Checkout, payments and orders | These would follow a persistent cart and order workflow. The assessment asks for browsing and product CRUD. The current cart is an in-memory interaction and does not place an order. |
+| Public hosting | A hosted demo would need a hosted database and deployment configuration. The current submission provides source code, setup instructions and a working local demo. |
 
 The [README](README.md) contains the exact setup and demonstration commands.
