@@ -4,13 +4,13 @@ MERN assessment with a responsive homepage and product CRUD.
 
 ## Requirements
 
-Node.js, npm, Git, and a MongoDB database (Atlas or local).
+Node.js, npm, Git, and MongoDB Community Server running locally.
 
 ## Setup
 
 1. Run `npm install` at the project root.
 2. Run `npm run install:all`.
-3. Copy `server/.env.example` to `server/.env` and replace `MONGODB_URI` with your database connection string. Set `PORT` if needed.
+3. Copy `server/.env.example` to `server/.env`. The example connects to MongoDB on your computer at port 27017. Set `PORT` if needed.
 4. Run `npm run dev`.
 5. Open the Vite URL printed in the terminal, usually `http://localhost:5173`.
 
