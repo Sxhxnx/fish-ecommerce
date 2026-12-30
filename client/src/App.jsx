@@ -41,7 +41,7 @@ export default function App() {
           observer.unobserve(entry.target);
         }
       }
-    }, { threshold: 0.08 });
+    }, { threshold: 0 });
     sections.forEach(section => observer.observe(section));
     document.documentElement.classList.add('reveal-ready');
     return () => { observer.disconnect(); document.documentElement.classList.remove('reveal-ready'); };
@@ -63,6 +63,7 @@ export default function App() {
     setBusyDeleting(true);
     try {
       await productApi.remove(deleting._id);
+      if (editing?._id === deleting._id) setEditing(null);
       setDeleting(null);
       setMessage('Product deleted.');
       setError('');
