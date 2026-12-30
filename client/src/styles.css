@@ -40,3 +40,4 @@ button,.primary-button{border-radius:5px}
 .footer{background:#12353d}
 .footer-grid h2{color:#f7d5b7}
 .footer address span:nth-child(even){font-weight:600}
+.footer-bottom{justify-content:flex-end}

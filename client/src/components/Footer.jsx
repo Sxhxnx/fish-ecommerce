@@ -11,6 +11,6 @@ export default function Footer() {
         <span>Instagram</span><span>@tideandtable.demo</span>
       </address></div>
     </div>
-    <div className="footer-bottom"><small>Sample contact details for this demo.</small><a href="#top">Back to top ↑</a></div>
+    <div className="footer-bottom"><a href="#top">Back to top ↑</a></div>
   </footer>;
 }
