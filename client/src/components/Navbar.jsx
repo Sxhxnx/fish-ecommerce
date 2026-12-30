@@ -9,7 +9,7 @@ export default function Navbar({ managementPage = false, cartCount = 0, onCartCl
         <a href="#featured" onClick={() => setOpen(false)}>Fresh catch</a>
         <button className="nav-cart" type="button" onClick={() => { setOpen(false); onCartClick(); }}>Cart ({cartCount})</button>
       </>}
-      <a href="#store-info" onClick={() => setOpen(false)}>Store info</a>
+      <a href="#store-info" onClick={() => setOpen(false)}>Contact</a>
     </nav>
   </header>;
 }
