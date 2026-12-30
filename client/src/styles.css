@@ -21,3 +21,22 @@ button,.primary-button{border-radius:5px}
 @media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.footer-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.product-card:hover,.product-card:hover .product-image img{transform:none}}
+
+/* Coastal palette and softer surfaces */
+:root{color:#163a40;background:#fffaf3}
+.site-header{background:#fffaf3;border-bottom-color:#e5dfd2}
+.brand span,.hero h1 em{color:#a94f3b}
+.site-header nav a:hover,.nav-cart:hover{color:#a94f3b}
+.hero{background:radial-gradient(circle at 15% 20%,#f8ebd8 0,#e5f0ea 56%,#d6e8e2 100%)}
+.hero-copy>p:not(.eyebrow){color:#476b6a}
+.eyebrow,.category-number,.product-category{color:#a94f3b}
+.primary-button,.cart-add{background:#123f45;border-color:#123f45;border-radius:8px;box-shadow:0 8px 20px #123f4526}
+.primary-button:hover,.cart-add:hover:not(:disabled){background:#1b5960}
+.hero-visual img{filter:saturate(.94)}
+.featured{background:#f1f4ef}
+.category,.product-card,.management form,.product-list{border-color:#e4e2d7;border-radius:10px;box-shadow:0 10px 30px #143d3c0d}
+.category{background:#fffdf9}
+.product-details{background:#fffdf9}
+.footer{background:#12353d}
+.footer-grid h2{color:#f7d5b7}
+.footer address span:nth-child(even){font-weight:600}

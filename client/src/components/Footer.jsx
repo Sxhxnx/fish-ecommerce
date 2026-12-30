@@ -4,7 +4,7 @@ export default function Footer() {
       <div><strong>TIDE & TABLE</strong><p>Fresh fish and seafood for your kitchen.</p></div>
       <div><h2>Get in touch</h2><address>
         <span>Email</span><span>hello@tideandtable.example</span>
-        <span>Phone</span><span>+91 00000 00000</span>
+        <span>Phone</span><span>+91 98765 43210</span>
       </address></div>
       <div><h2>Visit & follow</h2><address>
         <span>Address</span><span>Harbour Road, Fort Kochi, Kerala 682001</span>
